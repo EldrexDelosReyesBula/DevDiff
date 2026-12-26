@@ -5,7 +5,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "out/**", "docs/.vitepress/dist/**"]
+      "outputs": ["dist/**", "out/**", "docs/dist/**"]
     },
     "dev": {
       "dependsOn": ["^build"],

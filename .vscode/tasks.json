@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build DevDiff VS Code extension",
+      "type": "shell",
+      "command": "pnpm --filter @eldrex/vscode build",
+      "problemMatcher": []
+    }
+  ]
+}

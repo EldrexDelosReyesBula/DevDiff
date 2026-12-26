@@ -1,17 +1,17 @@
 {
   "name": "devdiff-monorepo",
-  "version": "1.9.0",
+  "version": "2.0.0-alpha.0",
   "private": true,
-  "description": "Privacy-first, BYOAI changelog intelligence for developers",
+  "description": "TypeScript-first change intelligence monorepo",
   "scripts": {
-    "build": "turbo build",
-    "dev": "turbo dev",
-    "lint": "turbo lint",
-    "test": "turbo test",
-    "typecheck": "turbo typecheck",
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs",
+    "build": "turbo build --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins --filter=@eldrex/docs",
+    "dev": "turbo dev --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
+    "lint": "turbo lint --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
+    "test": "turbo test --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
+    "typecheck": "turbo typecheck --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
+    "docs:dev": "pnpm --filter @eldrex/docs dev",
+    "docs:build": "pnpm --filter @eldrex/docs build",
+    "docs:preview": "pnpm --filter @eldrex/docs preview",
     "changeset": "changeset",
     "release": "turbo build && changeset publish",
     "gate": "bash scripts/release-gate.sh",
@@ -23,17 +23,9 @@
     "@types/node": "^22.0.0",
     "prettier": "^3.3.0",
     "turbo": "^2.0.0",
-    "typescript": "^5.5.0",
-    "vitepress": "^1.3.0",
-    "vitepress-plugin-depthindex": "^1.5.1"
+    "typescript": "^5.5.0"
   },
   "packageManager": "pnpm@9.0.0",
-  "pnpm": {
-    "overrides": {
-      "vite": "^6.4.3",
-      "vitest": "^3.2.6"
-    }
-  },
   "engines": {
     "node": ">=20"
   },

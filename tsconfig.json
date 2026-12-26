@@ -10,14 +10,14 @@
     "declaration": true,
     "sourceMap": true,
     "paths": {
-      "@eldrex/plugin-sdk": ["./packages/plugin-sdk/src/index.ts"],
       "@eldrex/core": ["./packages/core/src/index.ts"],
-      "@eldrex/personas": ["./packages/personas/src/index.ts"],
-      "@eldrex/gateway": ["./packages/gateway/src/index.ts"],
-      "@eldrex/connectors": ["./packages/connectors/src/registry.ts"],
-      "@eldrex/mcp": ["./packages/mcp/src/index.ts"],
-      "@eldrex/vite": ["./packages/vite-plugin/src/index.ts"],
-      "@eldrex/antigravity": ["./packages/antigravity/src/index.ts"]
+      "@eldrex/cli": ["./apps/cli/src/index.ts"],
+      "@eldrex/ci": ["./apps/ci/src/index.ts"],
+      "@eldrex/mcp": ["./apps/mcp/src/index.ts"],
+      "@eldrex/vscode": ["./apps/vscode/src/index.ts"],
+      "@eldrex/git-source": ["./plugins/git/src/index.ts"],
+      "@eldrex/analyzers": ["./plugins/analyzers/src/index.ts"],
+      "@eldrex/output-plugins": ["./plugins/outputs/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "dist"]

@@ -1,0 +1,88 @@
+{
+  "name": "@eldrex/vscode",
+  "version": "2.0.0-alpha.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "activationEvents": [
+    "onView:devdiff.changes"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "prettier --check src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eldrex/core": "workspace:*",
+    "@eldrex/git-source": "workspace:*",
+    "@eldrex/analyzers": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devdiff",
+          "title": "DevDiff",
+          "icon": "media/devdiff.svg"
+        }
+      ]
+    },
+    "views": {
+      "devdiff": [
+        {
+          "id": "devdiff.changes",
+          "name": "Changes"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "devdiff.status",
+        "title": "DevDiff: Show Status"
+      },
+      {
+        "command": "devdiff.analyze",
+        "title": "DevDiff: Analyze Changes"
+      },
+      {
+        "command": "devdiff.generate",
+        "title": "DevDiff: Generate Changelog"
+      },
+      {
+        "command": "devdiff.sync",
+        "title": "DevDiff: Sync State"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "devdiff.analyze",
+          "when": "view == devdiff.changes",
+          "group": "navigation",
+          "icon": "$(play)"
+        },
+        {
+          "command": "devdiff.generate",
+          "when": "view == devdiff.changes",
+          "group": "navigation",
+          "icon": "$(file-text)"
+        },
+        {
+          "command": "devdiff.sync",
+          "when": "view == devdiff.changes",
+          "group": "navigation",
+          "icon": "$(refresh)"
+        }
+      ]
+    }
+  }
+}

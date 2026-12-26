@@ -5,8 +5,7 @@ export default defineConfig((options) => ({
   format: ["cjs", "esm"],
   dts: true,
   clean: !options.watch,
-  sourcemap: false,
-  minify: true,
+  sourcemap: true,
+  minify: false,
   treeshake: true,
-  shims: true,
 }));

@@ -1,11 +1,8 @@
 {
   "name": "@eldrex/core",
-  "version": "1.9.0",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org"
-  },
-  "description": "Core engine for DevDiff — intelligent, privacy-first changelog generation",
+  "version": "2.0.0-alpha.0",
+  "private": true,
+  "description": "DevDiff core change intelligence contracts and operations",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -23,125 +20,17 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "lint": "prettier --check src/**/*.ts",
+    "lint": "prettier --check src/**/*.ts tests/**/*.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@eldrex/personas": "workspace:*",
-    "@eldrex/plugin-sdk": "workspace:*",
-    "diff": "^7.0.0",
-    "zod": "^3.23.0",
-    "cosmiconfig": "^9.0.0",
-    "typescript": "^5.5.0",
-    "chalk": "^5.3.0"
+    "zod": "^3.23.0"
   },
   "devDependencies": {
-    "@types/diff": "^6.0.0",
     "tsup": "^8.0.0",
-    "vitest": "^2.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/EldrexDelosReyesBula/devdiff.git",
-    "directory": "packages/core"
-  },
-  "keywords": [
-    "changelog",
-    "git-diff",
-    "ai",
-    "developer-tools",
-    "privacy",
-    "local-first",
-    "byoai"
-  ],
-  "author": "Eldrex Delos Reyes Bula <eldrexdelosreyesbula@gmail.com>",
-  "license": "MIT",
-  "devdiff": {
-    "packageType": "engine",
-    "capabilities": [
-      "diff-parsing",
-      "ai-routing",
-      "changelog-generation",
-      "security-scanning",
-      "compliance-checking",
-      "code-explanation",
-      "diagram-generation",
-      "project-context",
-      "codebase-indexing",
-      "q-a-system"
-    ],
-    "exports": {
-      "main": "./src/index.ts",
-      "classes": [
-        "DevDiffEngine",
-        "DiffParser",
-        "AIRouter",
-        "ChangelogGenerator",
-        "SecurityScanner",
-        "ComplianceChecker",
-        "CodeExplainer",
-        "MermaidEngineV2",
-        "ProjectContextScanner",
-        "ConversationalQA",
-        "ProgressiveExplainer",
-        "DependencyMapper",
-        "OnboardingGenerator",
-        "PackageDiscovery"
-      ],
-      "functions": [
-        "generateChangelog",
-        "scanForSecrets",
-        "applyCompliance",
-        "explainCode",
-        "generateDiagram",
-        "loadContext",
-        "askQuestion"
-      ],
-      "types": [
-        "ParsedDiff",
-        "SecurityAuditResult",
-        "ComplianceReport",
-        "CodeExplanation",
-        "MermaidResult",
-        "ProjectContext",
-        "ProgressiveExplanation",
-        "DependencyDiagram",
-        "OnboardingGuide"
-      ]
-    },
-    "dependencies": {
-      "required": [
-        "diff",
-        "zod",
-        "cosmiconfig"
-      ],
-      "optional": [
-        "ollama",
-        "openai",
-        "@anthropic-ai/sdk"
-      ]
-    },
-    "agentContext": {
-      "purpose": "Core engine that powers all DevDiff functionality. Provides diff parsing, AI routing, changelog generation, security scanning, compliance checking, progressive code explanation, visual dependency mapping, and onboarding guide generation.",
-      "whenToUse": "When you need to analyze git changes, generate changelogs, scan for security issues, check compliance, explain code at progressive levels, map file dependencies, or generate codebase onboarding guides.",
-      "keyConcepts": [
-        "Works with git repositories",
-        "Uses AI providers (local or cloud)",
-        "Privacy-first by default",
-        "All processing is local"
-      ],
-      "commonPatterns": [
-        "Initialize engine → analyze changes → get changelog",
-        "Initialize engine → scan security → get report",
-        "Initialize engine → explain code → get progressive explanation"
-      ],
-      "quickStart": {
-        "install": "npm install @eldrex/core",
-        "import": "import { generateChangelog, DevDiffEngine, ProgressiveExplainer } from '@eldrex/core';",
-        "basicUsage": "const result = await generateChangelog({ diffText: '...', dryRun: false });"
-      }
-    }
+    "typescript": "^5.5.0",
+    "vitest": "^3.2.6"
   }
 }
