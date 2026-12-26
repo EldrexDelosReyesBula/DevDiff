@@ -50,6 +50,42 @@ describe("ChangeStateStore", () => {
     }
   });
 
+  it("deduplicates records when only observation timestamps differ", async () => {
+    const projectRoot = await tempProject();
+    try {
+      const store = new ChangeStateStore(projectRoot);
+      const original = change("change-001");
+      original.evidence = [
+        {
+          kind: "metadata",
+          source: "git",
+          contentHash: "sha256:evidence-001",
+          observedAt: "2026-12-22T12:00:00.000Z",
+          data: { path: "src/index.ts" },
+        },
+      ];
+      const repeated = {
+        ...original,
+        timestamp: "2026-12-23T12:00:00.000Z",
+        evidence: original.evidence.map((item) => ({
+          ...item,
+          observedAt: "2026-12-23T12:00:00.000Z",
+        })),
+      };
+
+      const first = await store.merge([original]);
+      const second = await store.merge([repeated]);
+      const loaded = await store.load();
+
+      expect(first.added).toBe(1);
+      expect(second.duplicates).toBe(1);
+      expect(second.conflicts).toBe(0);
+      expect(loaded.records).toEqual([original]);
+    } finally {
+      await fs.rm(projectRoot, { recursive: true, force: true });
+    }
+  });
+
   it("reports conflicting immutable records without overwriting them", async () => {
     const projectRoot = await tempProject();
     try {

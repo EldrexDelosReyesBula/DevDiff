@@ -1,7 +1,9 @@
 import * as crypto from "node:crypto";
 import { Command } from "commander";
 import {
+  AnalysisPipelineResult,
   ChangeRecord,
+  ChangeStateMergeResult,
   ChangeStateSnapshot,
   ChangelogEngineResult,
   DevDiffCore,
@@ -173,27 +175,107 @@ export function createCli(
 
   program
     .command("generate")
-    .description("Generate changelog entries from a JSON file")
-    .requiredOption("-i, --input <file>", "JSON change record file")
+    .description("Generate changelog entries from Git changes or JSON records")
+    .option("-i, --input <file>", "Read change records from a JSON file")
+    .option("--working", "Analyze the working tree instead of staged changes")
+    .option("--range <range>", "Analyze a Git range")
     .action(async (commandOptions, command) => {
-      const source = new JsonSource();
-      let records: ChangeRecord[];
-      try {
-        records = await source.read(
-          {
-            source: { kind: "manual", id: "json-file" },
-            request: commandOptions.input,
-          },
-          context(projectRoot),
-        );
-      } catch (error) {
-        output(
-          error instanceof Error
-            ? error.message
-            : "Could not read change records.",
-        );
+      if (
+        commandOptions.input &&
+        (commandOptions.working || commandOptions.range)
+      ) {
+        output("Choose either --input or a Git analysis option, not both.");
         process.exitCode = 1;
         return;
+      }
+
+      let analysis: AnalysisPipelineResult | null = null;
+      let persistence: ChangeStateMergeResult | null = null;
+      let snapshot: ChangeStateSnapshot | null = null;
+      let records: ChangeRecord[];
+
+      if (commandOptions.input) {
+        try {
+          records = await new JsonSource().read(
+            {
+              source: { kind: "manual", id: "json-file" },
+              request: commandOptions.input,
+            },
+            context(projectRoot),
+          );
+        } catch (error) {
+          output(
+            error instanceof Error
+              ? error.message
+              : "Could not read change records.",
+          );
+          process.exitCode = 1;
+          return;
+        }
+      } else {
+        if (commandOptions.working && commandOptions.range) {
+          output("Choose either --working or --range, not both.");
+          process.exitCode = 1;
+          return;
+        }
+
+        const request = commandOptions.working
+          ? { mode: "working" }
+          : commandOptions.range
+            ? { mode: "range", range: commandOptions.range }
+            : { mode: "staged" };
+        analysis = await execute<AnalysisPipelineResult>(
+          core,
+          "analysis.analyze",
+          {
+            source: { kind: "git", id: "git" },
+            request,
+          },
+          command,
+        );
+        if (!analysis) {
+          return;
+        }
+
+        records = analysis.records;
+        if (records.length > 0) {
+          persistence = await execute<ChangeStateMergeResult>(
+            core,
+            "state.merge",
+            { records },
+            command,
+          );
+          if (!persistence) {
+            return;
+          }
+          if (persistence.conflicts > 0 || persistence.invalid > 0) {
+            const message =
+              "Could not save all analyzed changes to project state.";
+            if (jsonRequested(command)) {
+              outputJson(output, { error: { message, persistence } });
+            } else {
+              output(`${message}\n${persistence.warnings.join("\n")}`);
+            }
+            process.exitCode = 1;
+            return;
+          }
+
+          snapshot = await execute<ChangeStateSnapshot>(
+            core,
+            "state.rebuild",
+            {},
+            command,
+          );
+          if (!snapshot) {
+            return;
+          }
+
+          const analyzedIds = new Set(records.map((record) => record.id));
+          const activeIds = new Set(snapshot.activeRecordIds);
+          records = snapshot.records.filter(
+            (record) => analyzedIds.has(record.id) && activeIds.has(record.id),
+          );
+        }
       }
 
       const value = await execute<ChangelogEngineResult>(
@@ -203,9 +285,53 @@ export function createCli(
         command,
       );
       if (value) {
-        jsonRequested(command)
-          ? outputJson(output, value)
-          : output(renderChangelog(value.entries));
+        if (jsonRequested(command)) {
+          if (!analysis) {
+            outputJson(output, value);
+            return;
+          }
+          outputJson(output, {
+            analysis: {
+              recordsAnalyzed: analysis.records.length,
+              warnings: analysis.warnings,
+              diagnostics: analysis.diagnostics,
+              cacheHits: analysis.cacheHits,
+            },
+            persistence,
+            state: snapshot
+              ? {
+                  records: snapshot.records.length,
+                  activeRecords: snapshot.activeRecordIds.length,
+                  invalidRecords: snapshot.invalidRecords.length,
+                  warnings: snapshot.warnings,
+                }
+              : null,
+            changelog: value,
+          });
+          return;
+        }
+
+        output(renderChangelog(value.entries));
+        output(`Version bump: ${value.versionBump} (${value.versionReason})`);
+        if (persistence) {
+          output(
+            `State: ${persistence.added} record(s) added, ${persistence.duplicates} duplicate(s).`,
+          );
+        }
+        const notices = [
+          ...(analysis?.warnings ?? []).map((notice) => `Warning: ${notice}`),
+          ...(analysis?.diagnostics ?? []).map(
+            (notice) => `Diagnostic: ${notice}`,
+          ),
+          ...(snapshot?.warnings ?? []).map((notice) => `Warning: ${notice}`),
+          ...(snapshot?.invalidRecords ?? []).map(
+            (record) =>
+              `Invalid history record at line ${record.line}: ${record.reason}`,
+          ),
+        ];
+        for (const notice of notices) {
+          output(notice);
+        }
       }
     });
 

@@ -81,6 +81,17 @@ function canonicalJson(value: unknown): string {
   return JSON.stringify(canonicalize(value));
 }
 
+function canonicalRecordContent(record: ChangeRecord): string {
+  return canonicalJson({
+    ...record,
+    timestamp: "",
+    evidence: record.evidence.map((item) => ({
+      ...item,
+      observedAt: "",
+    })),
+  });
+}
+
 function isNodeError(error: unknown): error is NodeJS.ErrnoException {
   return error instanceof Error && "code" in error;
 }
@@ -158,7 +169,7 @@ export class ChangeStateStore {
       }
 
       const record = validation.data;
-      const serialized = canonicalJson(record);
+      const serialized = canonicalRecordContent(record);
       const previous = seen.get(record.id);
 
       if (previous === serialized) {
@@ -194,7 +205,10 @@ export class ChangeStateStore {
   async merge(records: ChangeRecord[]): Promise<ChangeStateMergeResult> {
     const current = await this.load();
     const currentById = new Map(
-      current.records.map((record) => [record.id, canonicalJson(record)]),
+      current.records.map((record) => [
+        record.id,
+        canonicalRecordContent(record),
+      ]),
     );
     const toAppend: ChangeRecord[] = [];
     let duplicates = 0;
@@ -209,7 +223,7 @@ export class ChangeStateStore {
       }
 
       const record = validation.data;
-      const serialized = canonicalJson(record);
+      const serialized = canonicalRecordContent(record);
       const existing = currentById.get(record.id);
 
       if (existing === serialized) {
