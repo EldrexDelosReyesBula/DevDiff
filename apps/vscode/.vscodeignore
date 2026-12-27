@@ -1,0 +1,11 @@
+.vscode/**
+.turbo/**
+src/**
+tests/**
+node_modules/**
+dist/*.map
+dist/*.d.ts
+dist/*.d.cts
+tsconfig.json
+tsup.config.ts
+*.tgz

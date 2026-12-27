@@ -1,10 +1,43 @@
 {
   "name": "@eldrex/analyzers",
   "version": "2.0.0-alpha.0",
-  "private": true,
+  "description": "Text change analyzer plugin for DevDiff",
+  "license": "MIT",
+  "author": "Eldrex Delos Reyes Bula <eldrexdelosreyesbula@gmail.com>",
+  "homepage": "https://github.com/EldrexDelosReyesBula/DevDiff#readme",
+  "bugs": {
+    "url": "https://github.com/EldrexDelosReyesBula/DevDiff/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EldrexDelosReyesBula/DevDiff.git",
+    "directory": "plugins/analyzers"
+  },
+  "keywords": [
+    "devdiff",
+    "analyzer",
+    "change-analysis",
+    "plugin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

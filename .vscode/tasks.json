@@ -4,7 +4,7 @@
     {
       "label": "Build DevDiff VS Code extension",
       "type": "shell",
-      "command": "pnpm --filter @eldrex/vscode build",
+      "command": "pnpm --filter devdiff build",
       "problemMatcher": []
     }
   ]

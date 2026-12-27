@@ -235,4 +235,119 @@ describe("DevDiff CLI", () => {
       await fs.rm(projectRoot, { recursive: true, force: true });
     }
   });
+
+  it("reads project configuration without running doctor first", async () => {
+    const projectRoot = await fs.mkdtemp(
+      path.join(os.tmpdir(), "devdiff-cli-"),
+    );
+    const lines: string[] = [];
+    try {
+      const core = createDevDiffCore();
+      const cli = () =>
+        createCli(core, {
+          projectRoot,
+          output: (message) => lines.push(message),
+        });
+
+      await cli().parseAsync(["node", "devdiff", "init", "--json"]);
+      await cli().parseAsync(["node", "devdiff", "config"]);
+
+      expect(JSON.parse(lines[1])).toEqual({
+        schemaVersion: 1,
+        sharing: { enabled: false },
+      });
+    } finally {
+      await fs.rm(projectRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("prints a human-readable changelog and version suggestion", async () => {
+    const projectRoot = await fs.mkdtemp(
+      path.join(os.tmpdir(), "devdiff-cli-"),
+    );
+    const inputPath = path.join(projectRoot, "changes.json");
+    const lines: string[] = [];
+    try {
+      await fs.writeFile(inputPath, JSON.stringify([change()]), "utf8");
+      const cli = createCli(createDevDiffCore(), {
+        projectRoot,
+        output: (message) => lines.push(message),
+      });
+
+      await cli.parseAsync([
+        "node",
+        "devdiff",
+        "generate",
+        "--input",
+        inputPath,
+      ]);
+
+      expect(lines).toEqual([
+        "# Changelog\n\n### Added\n\n- Added workspace export",
+        "",
+        "Version bump: minor (A feature change was recorded.)",
+      ]);
+    } finally {
+      await fs.rm(projectRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("previews JSON records as JSON when requested", async () => {
+    const projectRoot = await fs.mkdtemp(
+      path.join(os.tmpdir(), "devdiff-cli-"),
+    );
+    const inputPath = path.join(projectRoot, "changes.json");
+    const lines: string[] = [];
+    try {
+      await fs.writeFile(inputPath, JSON.stringify([change()]), "utf8");
+      const cli = createCli(createDevDiffCore(), {
+        projectRoot,
+        output: (message) => lines.push(message),
+      });
+
+      await cli.parseAsync([
+        "node",
+        "devdiff",
+        "preview",
+        "--input",
+        inputPath,
+        "--json",
+      ]);
+
+      const value = JSON.parse(lines[0]);
+      expect(value.entries[0].title).toBe("Added workspace export");
+      expect(value.versionBump).toBe("minor");
+    } finally {
+      await fs.rm(projectRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("reports unreadable JSON input without throwing", async () => {
+    const projectRoot = await fs.mkdtemp(
+      path.join(os.tmpdir(), "devdiff-cli-"),
+    );
+    const lines: string[] = [];
+    try {
+      const cli = createCli(createDevDiffCore(), {
+        projectRoot,
+        output: (message) => lines.push(message),
+      });
+
+      await cli.parseAsync([
+        "node",
+        "devdiff",
+        "generate",
+        "--input",
+        path.join(projectRoot, "missing.json"),
+        "--json",
+      ]);
+
+      const value = JSON.parse(lines[0]);
+      expect(value.error.code).toBe("operation_failed");
+      expect(process.exitCode).toBe(1);
+    } finally {
+      process.exitCode = 0;
+      await fs.rm(projectRoot, { recursive: true, force: true });
+    }
+  });
 });

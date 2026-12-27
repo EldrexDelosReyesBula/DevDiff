@@ -5,10 +5,12 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite --host 0.0.0.0",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "highlight.js": "^11.13.0",
+    "iconoir": "^7.12.2",
     "marked": "^15.0.12"
   },
   "devDependencies": {

@@ -6,7 +6,10 @@
       "type": "extensionHost",
       "request": "launch",
       "args": ["--extensionDevelopmentPath=${workspaceFolder}/apps/vscode"],
-      "outFiles": ["${workspaceFolder}/apps/vscode/dist/**/*.js"],
+      "outFiles": [
+        "${workspaceFolder}/apps/vscode/dist/**/*.cjs",
+        "${workspaceFolder}/apps/vscode/dist/**/*.js"
+      ],
       "preLaunchTask": "Build DevDiff VS Code extension"
     }
   ]

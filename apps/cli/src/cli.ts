@@ -7,6 +7,7 @@ import {
   ChangeStateSnapshot,
   ChangelogEngineResult,
   DevDiffCore,
+  DevDiffError,
   OperationContext,
 } from "@eldrex/core";
 import { JsonSource } from "./json-source";
@@ -73,6 +74,41 @@ export function createCli(
     }
     process.exitCode = 1;
     return null;
+  }
+
+  async function readJsonRecords(
+    inputPath: string,
+    command: Command,
+  ): Promise<ChangeRecord[] | null> {
+    try {
+      return await new JsonSource().read(
+        {
+          source: { kind: "manual", id: "json-file" },
+          request: inputPath,
+        },
+        context(projectRoot),
+      );
+    } catch (error) {
+      if (error instanceof DevDiffError) {
+        if (jsonRequested(command)) {
+          outputJson(output, { error: error.toJSON() });
+        } else {
+          output(`${error.message}${error.fix ? `\n${error.fix}` : ""}`);
+        }
+      } else {
+        const message =
+          error instanceof Error
+            ? error.message
+            : "Could not read change records.";
+        if (jsonRequested(command)) {
+          outputJson(output, { error: { code: "internal", message } });
+        } else {
+          output(message);
+        }
+      }
+      process.exitCode = 1;
+      return null;
+    }
   }
 
   program
@@ -195,23 +231,11 @@ export function createCli(
       let records: ChangeRecord[];
 
       if (commandOptions.input) {
-        try {
-          records = await new JsonSource().read(
-            {
-              source: { kind: "manual", id: "json-file" },
-              request: commandOptions.input,
-            },
-            context(projectRoot),
-          );
-        } catch (error) {
-          output(
-            error instanceof Error
-              ? error.message
-              : "Could not read change records.",
-          );
-          process.exitCode = 1;
+        const parsed = await readJsonRecords(commandOptions.input, command);
+        if (!parsed) {
           return;
         }
+        records = parsed;
       } else {
         if (commandOptions.working && commandOptions.range) {
           output("Choose either --working or --range, not both.");
@@ -312,6 +336,7 @@ export function createCli(
         }
 
         output(renderChangelog(value.entries));
+        output("");
         output(`Version bump: ${value.versionBump} (${value.versionReason})`);
         if (persistence) {
           output(
@@ -340,14 +365,10 @@ export function createCli(
     .description("Preview the upcoming changelog")
     .requiredOption("-i, --input <file>", "JSON change record file")
     .action(async (commandOptions, command) => {
-      const source = new JsonSource();
-      const records = await source.read(
-        {
-          source: { kind: "manual", id: "json-file" },
-          request: commandOptions.input,
-        },
-        context(projectRoot),
-      );
+      const records = await readJsonRecords(commandOptions.input, command);
+      if (!records) {
+        return;
+      }
       const value = await execute<ChangelogEngineResult>(
         core,
         "changelog.generate",
@@ -355,7 +376,11 @@ export function createCli(
         command,
       );
       if (value) {
-        output(renderChangelog(value.entries));
+        output(
+          jsonRequested(command)
+            ? JSON.stringify(value, null, 2)
+            : renderChangelog(value.entries),
+        );
       }
     });
 
@@ -364,14 +389,10 @@ export function createCli(
     .description("Prepare a release draft")
     .requiredOption("-i, --input <file>", "JSON change record file")
     .action(async (commandOptions, command) => {
-      const source = new JsonSource();
-      const records = await source.read(
-        {
-          source: { kind: "manual", id: "json-file" },
-          request: commandOptions.input,
-        },
-        context(projectRoot),
-      );
+      const records = await readJsonRecords(commandOptions.input, command);
+      if (!records) {
+        return;
+      }
       const value = await execute<ChangelogEngineResult>(
         core,
         "changelog.generate",

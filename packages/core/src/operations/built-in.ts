@@ -2,6 +2,7 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { z } from "zod";
 import { changeRecordSchema, sourceReferenceSchema } from "../contracts/change";
+import { DevDiffError } from "../errors/devdiff-error";
 import { AnalysisAnalyzer, AnalysisSource } from "../analysis/contracts";
 import { AnalysisPipeline } from "../analysis/pipeline";
 import { DeterministicAnalyzer } from "../analysis/deterministic-analyzer";
@@ -109,35 +110,6 @@ export function createDevDiffCore(
           ok: true,
           message: ".devdiff exists.",
         });
-
-        core.register({
-          name: "project.config",
-          inputSchema: z.object({}),
-          outputSchema: projectConfigSchema,
-          handler: async (_input, context) => {
-            const configPath = path.join(
-              context.projectRoot,
-              ".devdiff",
-              "config.json",
-            );
-            let contents: string;
-
-            try {
-              contents = await fs.readFile(configPath, "utf8");
-            } catch (error) {
-              throw new Error(
-                `Could not read project configuration: ${configPath}`,
-              );
-            }
-
-            const parsed = projectConfigSchema.safeParse(JSON.parse(contents));
-            if (!parsed.success) {
-              throw new Error("Project configuration is invalid.");
-            }
-
-            return parsed.data;
-          },
-        });
       } catch {
         checks.push({
           name: "project_state",
@@ -165,6 +137,55 @@ export function createDevDiffCore(
         ok: checks.every((check) => check.ok),
         checks,
       };
+    },
+  });
+
+  core.register({
+    name: "project.config",
+    inputSchema: z.object({}),
+    outputSchema: projectConfigSchema,
+    handler: async (_input, context) => {
+      const configPath = path.join(
+        context.projectRoot,
+        ".devdiff",
+        "config.json",
+      );
+      let contents: string;
+
+      try {
+        contents = await fs.readFile(configPath, "utf8");
+      } catch (error) {
+        throw new DevDiffError({
+          code: "state_invalid",
+          message: `Could not read project configuration: ${configPath}`,
+          fix: "Run devdiff init to create .devdiff/config.json, or restore the file.",
+          cause: error,
+        });
+      }
+
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(contents);
+      } catch (error) {
+        throw new DevDiffError({
+          code: "state_invalid",
+          message: "Project configuration is not valid JSON.",
+          fix: "Correct .devdiff/config.json, or run devdiff init to recreate it.",
+          cause: error,
+        });
+      }
+
+      const validation = projectConfigSchema.safeParse(parsed);
+      if (!validation.success) {
+        throw new DevDiffError({
+          code: "state_invalid",
+          message: "Project configuration is invalid.",
+          fix: "Correct .devdiff/config.json, or run devdiff init to recreate it.",
+          details: validation.error.flatten(),
+        });
+      }
+
+      return validation.data;
     },
   });
 

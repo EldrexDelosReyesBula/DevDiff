@@ -14,7 +14,7 @@
       "@eldrex/cli": ["./apps/cli/src/index.ts"],
       "@eldrex/ci": ["./apps/ci/src/index.ts"],
       "@eldrex/mcp": ["./apps/mcp/src/index.ts"],
-      "@eldrex/vscode": ["./apps/vscode/src/index.ts"],
+      "devdiff": ["./apps/vscode/src/index.ts"],
       "@eldrex/git-source": ["./plugins/git/src/index.ts"],
       "@eldrex/analyzers": ["./plugins/analyzers/src/index.ts"],
       "@eldrex/output-plugins": ["./plugins/outputs/src/index.ts"]

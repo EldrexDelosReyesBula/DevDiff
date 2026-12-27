@@ -2,25 +2,25 @@
   "name": "devdiff-monorepo",
   "version": "2.0.0-alpha.0",
   "private": true,
-  "description": "TypeScript-first change intelligence monorepo",
+  "description": "Local-first change records and changelog generation monorepo",
   "scripts": {
-    "build": "turbo build --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins --filter=@eldrex/docs",
-    "dev": "turbo dev --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
-    "lint": "turbo lint --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
-    "test": "turbo test --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
-    "typecheck": "turbo typecheck --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=@eldrex/vscode --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
+    "build": "turbo build --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=devdiff --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins --filter=@eldrex/docs",
+    "dev": "turbo dev --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=devdiff --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
+    "lint": "turbo lint --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=devdiff --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
+    "test": "turbo test --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=devdiff --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins",
+    "typecheck": "turbo typecheck --filter=@eldrex/core --filter=@eldrex/cli --filter=@eldrex/ci --filter=@eldrex/mcp --filter=devdiff --filter=@eldrex/git-source --filter=@eldrex/analyzers --filter=@eldrex/output-plugins --filter=@eldrex/docs",
     "docs:dev": "pnpm --filter @eldrex/docs dev",
     "docs:build": "pnpm --filter @eldrex/docs build",
     "docs:preview": "pnpm --filter @eldrex/docs preview",
     "mcp:start": "node apps/mcp/dist/stdio.js",
-    "changeset": "changeset",
-    "release": "turbo build && changeset publish",
-    "gate": "bash scripts/release-gate.sh",
-    "gate:ps": "powershell -ExecutionPolicy Bypass -File scripts/release-gate.ps1",
+    "package:vsix": "node scripts/package-vsix.mjs",
+    "publish:npm": "node scripts/publish-npm.mjs",
+    "publish:npm:dry-run": "node scripts/publish-npm.mjs --dry-run",
+    "publish:openvsx": "node scripts/publish-openvsx.mjs",
+    "release": "pnpm build && pnpm package:vsix && pnpm publish:npm && pnpm publish:openvsx",
     "format": "prettier --write ."
   },
   "devDependencies": {
-    "@changesets/cli": "^2.27.0",
     "@types/node": "^22.0.0",
     "prettier": "^3.3.0",
     "turbo": "^2.0.0",
@@ -32,12 +32,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/EldrexDelosReyesBula/devdiff.git"
+    "url": "https://github.com/EldrexDelosReyesBula/DevDiff.git"
   },
   "bugs": {
-    "url": "https://github.com/EldrexDelosReyesBula/devdiff/issues"
+    "url": "https://github.com/EldrexDelosReyesBula/DevDiff/issues"
   },
-  "homepage": "https://github.com/EldrexDelosReyesBula/devdiff",
+  "homepage": "https://github.com/EldrexDelosReyesBula/DevDiff",
   "keywords": [
     "changelog",
     "git",

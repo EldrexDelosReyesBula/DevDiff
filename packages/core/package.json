@@ -1,8 +1,31 @@
 {
   "name": "@eldrex/core",
   "version": "2.0.0-alpha.0",
-  "private": true,
-  "description": "DevDiff core change intelligence contracts and operations",
+  "description": "DevDiff core contracts, operations, state, analysis, changelog, and plugin runtime",
+  "license": "MIT",
+  "author": "Eldrex Delos Reyes Bula <eldrexdelosreyesbula@gmail.com>",
+  "homepage": "https://github.com/EldrexDelosReyesBula/DevDiff#readme",
+  "bugs": {
+    "url": "https://github.com/EldrexDelosReyesBula/DevDiff/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EldrexDelosReyesBula/DevDiff.git",
+    "directory": "packages/core"
+  },
+  "keywords": [
+    "devdiff",
+    "changelog",
+    "git",
+    "change-records"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { createDevDiffCore } from "@eldrex/core";
 import { GitSource } from "@eldrex/git-source";
 import { TextChangeAnalyzer } from "@eldrex/analyzers";

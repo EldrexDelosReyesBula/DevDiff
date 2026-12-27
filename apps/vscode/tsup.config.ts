@@ -9,4 +9,5 @@ export default defineConfig((options) => ({
   minify: false,
   treeshake: true,
   external: ["vscode"],
+  noExternal: [/^@eldrex\//],
 }));

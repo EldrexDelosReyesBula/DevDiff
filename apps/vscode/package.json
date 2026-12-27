@@ -1,7 +1,34 @@
 {
-  "name": "@eldrex/vscode",
+  "name": "devdiff",
+  "displayName": "DevDiff",
+  "description": "Review staged Git changes, inspect saved change records, and preview changelogs in VS Code.",
   "version": "2.0.0-alpha.0",
-  "private": true,
+  "publisher": "ebula",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#171126",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EldrexDelosReyesBula/DevDiff.git",
+    "directory": "apps/vscode"
+  },
+  "homepage": "https://github.com/EldrexDelosReyesBula/DevDiff#readme",
+  "bugs": {
+    "url": "https://github.com/EldrexDelosReyesBula/DevDiff/issues"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "changelog",
+    "change-tracking",
+    "diff",
+    "devdiff"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "activationEvents": [
@@ -14,14 +41,13 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "lint": "prettier --check src/**/*.ts",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@eldrex/core": "workspace:*",
-    "@eldrex/git-source": "workspace:*",
-    "@eldrex/analyzers": "workspace:*"
+    "typecheck": "tsc --noEmit",
+    "package": "node ../../scripts/package-vsix.mjs"
   },
   "devDependencies": {
+    "@eldrex/core": "workspace:*",
+    "@eldrex/git-source": "workspace:*",
+    "@eldrex/analyzers": "workspace:*",
     "@types/vscode": "^1.85.0",
     "tsup": "^8.0.0",
     "typescript": "^5.5.0"

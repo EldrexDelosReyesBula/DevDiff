@@ -1,10 +1,51 @@
 {
   "name": "@eldrex/mcp",
   "version": "2.0.0-alpha.0",
-  "private": true,
+  "description": "DevDiff Model Context Protocol server over standard input and output",
+  "license": "MIT",
+  "author": "Eldrex Delos Reyes Bula <eldrexdelosreyesbula@gmail.com>",
+  "homepage": "https://github.com/EldrexDelosReyesBula/DevDiff#readme",
+  "bugs": {
+    "url": "https://github.com/EldrexDelosReyesBula/DevDiff/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EldrexDelosReyesBula/DevDiff.git",
+    "directory": "apps/mcp"
+  },
+  "keywords": [
+    "devdiff",
+    "mcp",
+    "model-context-protocol",
+    "changelog",
+    "git"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./stdio": {
+      "types": "./dist/stdio.d.ts",
+      "import": "./dist/stdio.js"
+    }
+  },
+  "bin": {
+    "devdiff-mcp": "./dist/stdio.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
