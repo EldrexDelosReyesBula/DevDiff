@@ -23,3 +23,5 @@
 - Applied the logo’s blue and violet palette to documentation accents and controls.
 - Added an MCP stdio server with status and Git-based changelog tools, plus process-level integration tests.
 - Added VS Code, MCP, and troubleshooting guides and corrected README documentation links.
+- Replaced the documentation logo with the supplied DevDiff V2 mark and redesigned the overview.
+- Added adaptive light and dark themes, responsive glass surfaces, and syntax-highlighted code blocks to the documentation site.

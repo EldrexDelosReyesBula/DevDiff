@@ -1,30 +1,29 @@
 # DevDiff
 
-DevDiff tracks, understands, and documents software changes.
+DevDiff tracks changes from Git, keeps their evidence in structured records, and generates changelog entries for review.
 
-It provides:
+## Workflow
 
-- Change records with evidence
-- Deterministic change analysis
-- Changelog generation and validation
-- SemVer suggestions
-- Project state that can travel with a Git repository
-- CLI, CI, MCP, and VS Code workflows
-- Optional plugins and permission-controlled capabilities
+1. **Analyze** staged, working-tree, or revision-range changes.
+2. **Record** change summaries, classifications, and source evidence in `.devdiff/`.
+3. **Review** generated changelog entries before using them in a release.
 
-## Start with the core
+Generation creates a preview; it does not automatically write or publish a changelog.
 
-DevDiff Core works without Git or AI.
+## Choose an interface
 
-Git reads the source changes. An analyzer classifies them. The changelog engine creates traceable entries. Output plugins render the result.
+- [CLI](#cli) for local analysis, state management, and changelog generation.
+- [VS Code](#vs-code) for staged-change review in the editor.
+- [MCP](#mcp) to expose project status and change analysis to an MCP client.
 
-This separation keeps interfaces consistent and prevents external services from becoming requirements for the core.
+Each interface uses the shared core. Git analysis works without an AI provider.
 
-## Use the CLI
+## Project state
 
-```bash
-pnpm --filter @eldrex/cli build
-node apps/cli/dist/index.js init
-node apps/cli/dist/index.js status
-node apps/cli/dist/index.js analyze --working
-```
+DevDiff stores project state under `.devdiff/`. State stays local unless sharing is enabled. Shared history is append-only; derived snapshots can be rebuilt. DevDiff does not commit or push state for you.
+
+See [project state](#project-state) for storage details and recovery guidance.
+
+## Start here
+
+Install the prerequisites and run the first CLI workflow in [Getting started](#getting-started). For system boundaries, see [Architecture](#architecture).

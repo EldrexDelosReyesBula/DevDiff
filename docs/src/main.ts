@@ -1,6 +1,15 @@
 import { marked } from "marked";
+import hljs from "highlight.js/lib/core";
+import bash from "highlight.js/lib/languages/bash";
+import json from "highlight.js/lib/languages/json";
+import plaintext from "highlight.js/lib/languages/plaintext";
 import "./styles.css";
 import changelogMarkdown from "../../CHANGELOG.md?raw";
+
+hljs.registerLanguage("bash", bash);
+hljs.registerLanguage("sh", bash);
+hljs.registerLanguage("json", json);
+hljs.registerLanguage("text", plaintext);
 
 type Page = {
   title: string;
@@ -78,6 +87,43 @@ if (!app) {
   throw new Error("Documentation mount point is missing.");
 }
 
+type ThemePreference = "system" | "light" | "dark";
+
+const themePreferenceKey = "devdiff-theme";
+const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+const savedTheme = window.localStorage.getItem(themePreferenceKey);
+let themePreference: ThemePreference =
+  savedTheme === "light" || savedTheme === "dark" ? savedTheme : "system";
+
+function applyTheme(): void {
+  const isDark =
+    themePreference === "dark" ||
+    (themePreference === "system" && systemColorScheme.matches);
+  const theme = isDark ? "dark" : "light";
+
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+  document
+    .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    ?.setAttribute("content", isDark ? "#100d16" : "#f7f5fa");
+
+  const themeToggle = app?.querySelector<HTMLButtonElement>(".theme-toggle");
+  themeToggle?.setAttribute(
+    "aria-label",
+    `Switch to ${isDark ? "light" : "dark"} theme`,
+  );
+  themeToggle?.setAttribute(
+    "title",
+    `Switch to ${isDark ? "light" : "dark"} theme`,
+  );
+}
+
+systemColorScheme.addEventListener("change", () => {
+  if (themePreference === "system") {
+    applyTheme();
+  }
+});
+
 function slugify(value: string): string {
   return value
     .toLowerCase()
@@ -102,6 +148,19 @@ function renderMarkdown(markdown: string): string {
   const html = marked.parse(markdown, { async: false });
   const template = document.createElement("div");
   template.innerHTML = html;
+
+  template.querySelectorAll<HTMLPreElement>("pre").forEach((pre) => {
+    const code = pre.querySelector<HTMLElement>("code");
+    const languageClass = Array.from(code?.classList ?? []).find((className) =>
+      className.startsWith("language-"),
+    );
+    const language = languageClass?.slice("language-".length) ?? "text";
+    pre.dataset.language = language;
+
+    if (code && language !== "text") {
+      hljs.highlightElement(code);
+    }
+  });
 
   template.querySelectorAll("h2, h3").forEach((heading) => {
     const text = heading.textContent?.trim() ?? "";
@@ -144,44 +203,54 @@ function overviewMarkup(markdown: string): string {
   return `
     <section class="overview-hero">
       <div class="hero-copy">
-        <div class="hero-kicker"><span></span> v2 development</div>
-        <h1>Know exactly what changed.</h1>
-        <p>DevDiff turns code changes into traceable change history and clear changelogs.</p>
+        <div class="hero-kicker"><span></span> Git-based change history</div>
+        <h1>Change history, with evidence.</h1>
+        <p>Track code changes, inspect the evidence, and turn completed work into a reviewable changelog.</p>
         <div class="hero-actions">
           <a class="button primary" href="#getting-started">Get started <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#architecture">Read the architecture</a>
+          <a class="button secondary" href="#cli">Explore the CLI</a>
+        </div>
+        <div class="hero-meta">
+          <span>Local by default</span>
+          <span>Git input</span>
+          <span>Human-reviewed output</span>
         </div>
       </div>
-      <div class="hero-terminal" aria-label="DevDiff CLI example">
-        <div class="terminal-bar">
-          <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span>Terminal</span>
+      <div class="hero-visual" aria-label="DevDiff V2 layered logo">
+        <div class="hero-visual-grid" aria-hidden="true"></div>
+        <div class="glass-slab glass-slab-back" aria-hidden="true"></div>
+        <div class="glass-slab glass-slab-front" aria-hidden="true"></div>
+        <div class="hero-logo-plate">
+          <div class="plate-label"><span>DEVDIFF</span><span>V2 / 01</span></div>
+          <img src="/devdiff-v2.svg" alt="DevDiff version 2 logo" />
+          <div class="plate-caption"><span></span> Change history for Git</div>
         </div>
-        <div class="terminal-body">
-          <div><span class="terminal-prompt">$</span> devdiff analyze</div>
-          <div class="terminal-success">3 changes analyzed</div>
-          <div><span class="terminal-prompt">$</span> devdiff generate</div>
-          <div class="terminal-output"><span>Added</span> workspace export</div>
-          <div class="terminal-output"><span>Fixed</span> session restoration</div>
+        <div class="glass-callout glass-callout-top">
+          <span class="callout-index">01</span>
+          <span>Git changes</span>
+        </div>
+        <div class="glass-callout glass-callout-bottom">
+          <span class="callout-index">02</span>
+          <span>Evidence → changelog</span>
         </div>
       </div>
     </section>
 
-    <section class="feature-grid" aria-label="Core capabilities">
+    <section class="feature-grid" aria-label="DevDiff workflow">
       <article>
-        <div class="feature-index">01</div>
-        <h2>Change memory</h2>
-        <p>Preserve development activity, evidence, and relationships across sessions.</p>
+        <div class="feature-index">01 <span>INPUT</span></div>
+        <h2>Read the diff</h2>
+        <p>Analyze staged, working-tree, or revision-range changes from Git.</p>
       </article>
       <article>
-        <div class="feature-index">02</div>
-        <h2>Portable state</h2>
-        <p>Keep project context in Git without sharing credentials or local cache.</p>
+        <div class="feature-index">02 <span>RECORD</span></div>
+        <h2>Keep the evidence</h2>
+        <p>Store structured change records that can be reviewed and validated.</p>
       </article>
       <article>
-        <div class="feature-index">03</div>
-        <h2>Clear output</h2>
-        <p>Generate traceable changelogs and release suggestions from confirmed evidence.</p>
+        <div class="feature-index">03 <span>OUTPUT</span></div>
+        <h2>Review the changelog</h2>
+        <p>Generate entries from active records before writing or sharing them.</p>
       </article>
     </section>
 
@@ -262,6 +331,10 @@ function render(): void {
             <span>Search</span>
             <kbd>⌘ K</kbd>
           </button>
+          <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+          </button>
           <a class="github-link" href="https://github.com/EldrexDelosReyesBula/devdiff" target="_blank" rel="noreferrer">GitHub</a>
           <span class="version-label">v2 alpha</span>
         </div>
@@ -308,9 +381,17 @@ function render(): void {
   const sidebar = app!.querySelector<HTMLElement>(".sidebar");
   const searchDialog = app!.querySelector<HTMLElement>(".search-dialog");
   const searchButton = app!.querySelector<HTMLButtonElement>(".search-button");
+  const themeToggle = app!.querySelector<HTMLButtonElement>(".theme-toggle");
+  const searchShortcut = app!.querySelector<HTMLElement>(".search-button kbd");
   const searchInput = app!.querySelector<HTMLInputElement>(
     ".search-input-row input",
   );
+
+  if (searchShortcut) {
+    searchShortcut.textContent = navigator.platform.includes("Mac")
+      ? "⌘ K"
+      : "Ctrl K";
+  }
 
   const closeMenu = () => {
     sidebar?.classList.remove("open");
@@ -325,6 +406,12 @@ function render(): void {
     menuButton.setAttribute("aria-expanded", String(open));
   });
   backdrop?.addEventListener("click", closeMenu);
+  themeToggle?.addEventListener("click", () => {
+    themePreference =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    window.localStorage.setItem(themePreferenceKey, themePreference);
+    applyTheme();
+  });
 
   app!.querySelectorAll<HTMLAnchorElement>(".nav-link").forEach((anchor) => {
     anchor.addEventListener("click", closeMenu);
@@ -371,6 +458,7 @@ function render(): void {
 
   document.title = `${page.title} - DevDiff Documentation`;
   window.scrollTo({ top: 0, behavior: "auto" });
+  applyTheme();
 }
 
 window.addEventListener("hashchange", render);
