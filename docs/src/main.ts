@@ -26,6 +26,16 @@ const pages: Page[] = [
     markdown: markdownPages["../pages/getting-started.md"],
   },
   {
+    title: "VS Code",
+    description: "Extension setup and workflow",
+    markdown: markdownPages["../pages/vscode.md"],
+  },
+  {
+    title: "MCP",
+    description: "Connect an MCP client",
+    markdown: markdownPages["../pages/mcp.md"],
+  },
+  {
     title: "Architecture",
     description: "Core boundaries",
     markdown: markdownPages["../pages/architecture.md"],
@@ -49,6 +59,11 @@ const pages: Page[] = [
     title: "Writing",
     description: "Documentation and changelogs",
     markdown: markdownPages["../pages/writing.md"],
+  },
+  {
+    title: "Troubleshooting",
+    description: "Common setup and runtime errors",
+    markdown: markdownPages["../pages/troubleshooting.md"],
   },
   {
     title: "Changelog",
@@ -237,9 +252,9 @@ function render(): void {
           <span>DevDiff</span>
         </a>
         <nav class="topnav" aria-label="Primary navigation">
-          <a class="${index === 0 || index === 6 || index === 7 ? "active" : ""}" href="#overview">Docs</a>
-          <a class="${index === 2 ? "active" : ""}" href="#architecture">Architecture</a>
-          <a class="${index === 3 ? "active" : ""}" href="#cli">CLI</a>
+          <a class="${["Overview", "VS Code", "MCP", "Writing", "Troubleshooting", "Changelog"].includes(page.title) ? "active" : ""}" href="#overview">Docs</a>
+          <a class="${page.title === "Architecture" ? "active" : ""}" href="#architecture">Architecture</a>
+          <a class="${page.title === "CLI" ? "active" : ""}" href="#cli">CLI</a>
         </nav>
         <div class="topbar-actions">
           <button class="search-button" type="button" aria-label="Search documentation">

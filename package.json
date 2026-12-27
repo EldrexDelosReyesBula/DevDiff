@@ -12,6 +12,7 @@
     "docs:dev": "pnpm --filter @eldrex/docs dev",
     "docs:build": "pnpm --filter @eldrex/docs build",
     "docs:preview": "pnpm --filter @eldrex/docs preview",
+    "mcp:start": "node apps/mcp/dist/stdio.js",
     "changeset": "changeset",
     "release": "turbo build && changeset publish",
     "gate": "bash scripts/release-gate.sh",

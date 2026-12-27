@@ -1,7 +1,7 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig((options) => ({
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/stdio.ts"],
   format: ["esm"],
   dts: true,
   clean: !options.watch,

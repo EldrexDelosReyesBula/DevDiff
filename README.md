@@ -54,7 +54,15 @@ Sharing is opt-in. When enabled, DevDiff uses append-only JSONL records and deri
 
 ## Documentation
 
-- [Architecture](./docs/architecture.md)
-- [Operations](./docs/operations.md)
-- [Writing standard](./docs/writing.md)
+- [Documentation home](./docs/pages/overview.md)
+- [Getting started](./docs/pages/getting-started.md)
+- [VS Code](./docs/pages/vscode.md)
+- [MCP](./docs/pages/mcp.md)
+- [Architecture](./docs/pages/architecture.md)
+- [CLI](./docs/pages/cli.md)
+- [Project state](./docs/pages/project-state.md)
+- [Plugins](./docs/pages/plugins.md)
+- [Writing standard](./docs/pages/writing.md)
+- [Troubleshooting](./docs/pages/troubleshooting.md)
+- [Changelog](./CHANGELOG.md)
 - [Canonical rebuild plan](./plans/06-canonical-rebuild.md)

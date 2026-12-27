@@ -21,3 +21,5 @@
 - Fixed Vercel deployment output configuration to publish the custom documentation site.
 - Restored the existing DevDiff hero logo in the documentation header and favicon.
 - Applied the logo’s blue and violet palette to documentation accents and controls.
+- Added an MCP stdio server with status and Git-based changelog tools, plus process-level integration tests.
+- Added VS Code, MCP, and troubleshooting guides and corrected README documentation links.
