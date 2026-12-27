@@ -15,9 +15,18 @@
   --muted: #68707d;
   --line: #e8eaed;
   --soft: #f6f7f8;
-  --green: #2f7d4b;
-  --green-dark: #1f5f38;
-  --green-soft: #edf5f0;
+  --accent: #3159dd;
+  --accent-strong: #1745c5;
+  --accent-purple: #752ee6;
+  --accent-cyan: #00a9e8;
+  --accent-soft: #f1f5ff;
+  --accent-line: #d8e3ff;
+  --accent-gradient: linear-gradient(
+    115deg,
+    var(--accent-purple),
+    var(--accent) 62%,
+    #1268c9
+  );
 }
 
 * {
@@ -37,9 +46,14 @@ body {
 }
 
 a {
-  color: var(--green-dark);
+  color: var(--accent-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+::selection {
+  background: #dce7ff;
+  color: #142b68;
 }
 
 button,
@@ -50,6 +64,11 @@ input {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 code,
@@ -193,10 +212,10 @@ kbd {
 }
 
 .version-label {
-  border: 1px solid #cfe2d5;
-  background: var(--green-soft);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
   padding: 0 9px;
-  color: var(--green-dark);
+  color: var(--accent-strong);
   white-space: nowrap;
 }
 
@@ -263,8 +282,8 @@ kbd {
 }
 
 .nav-link.active {
-  background: var(--green-soft);
-  color: var(--green-dark);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .nav-link.active::before {
@@ -274,7 +293,7 @@ kbd {
   bottom: 8px;
   left: -18px;
   width: 2px;
-  background: var(--green);
+  background: var(--accent-gradient);
 }
 
 .content {
@@ -347,8 +366,8 @@ kbd {
 
 .document blockquote {
   margin: 24px 0;
-  border-left: 2px solid var(--green);
-  background: #f6f8f7;
+  border-left: 2px solid var(--accent);
+  background: #f5f7ff;
   padding: 14px 18px;
   color: #4d555e;
 }
@@ -373,9 +392,9 @@ kbd {
 .document code {
   border: 1px solid #e4e7ea;
   border-radius: 5px;
-  background: #f5f6f7;
+  background: #f2f5ff;
   padding: 2px 5px;
-  color: #9a3552;
+  color: #5532b8;
   font-size: 0.86em;
 }
 
@@ -459,7 +478,7 @@ kbd {
 }
 
 .toc a:hover {
-  color: var(--green-dark);
+  color: var(--accent-strong);
 }
 
 .overview-hero {
@@ -490,8 +509,8 @@ kbd {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #55a56f;
-  box-shadow: 0 0 0 4px #edf5f0;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .hero-copy h1 {
@@ -531,13 +550,14 @@ kbd {
 }
 
 .button.primary {
-  background: #1f2822;
+  background: var(--accent-gradient);
   color: #ffffff;
-  box-shadow: 0 7px 18px rgba(23, 30, 25, 0.12);
+  box-shadow: 0 7px 18px rgba(49, 89, 221, 0.2);
 }
 
 .button.primary:hover {
-  background: #111512;
+  filter: brightness(0.94);
+  box-shadow: 0 9px 22px rgba(49, 89, 221, 0.28);
 }
 
 .button.secondary {
@@ -595,7 +615,7 @@ kbd {
 
 .terminal-prompt,
 .terminal-success {
-  color: #73b58a;
+  color: var(--accent-cyan);
 }
 
 .terminal-success {
@@ -611,7 +631,7 @@ kbd {
 .terminal-output span {
   display: inline-block;
   min-width: 48px;
-  color: #7fc394;
+  color: #a995ff;
 }
 
 .feature-grid {
@@ -729,7 +749,7 @@ kbd {
 }
 
 .search-results a:hover {
-  background: #f5f7f6;
+  background: var(--accent-soft);
 }
 
 .search-results a span {

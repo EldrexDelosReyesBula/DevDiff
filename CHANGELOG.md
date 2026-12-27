@@ -20,3 +20,4 @@
 - Changed CLI changelog generation to analyze Git changes and persist deduplicated records in project state.
 - Fixed Vercel deployment output configuration to publish the custom documentation site.
 - Restored the existing DevDiff hero logo in the documentation header and favicon.
+- Applied the logo’s blue and violet palette to documentation accents and controls.
