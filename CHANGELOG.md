@@ -18,3 +18,4 @@
 - Redesigned the documentation site with a cleaner technical product interface and responsive navigation.
 - Added a VS Code DevDiff view for staged change analysis, change details, changelog previews, and local state refresh.
 - Changed CLI changelog generation to analyze Git changes and persist deduplicated records in project state.
+- Fixed Vercel deployment output configuration to publish the custom documentation site.
