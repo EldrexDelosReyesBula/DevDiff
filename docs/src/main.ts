@@ -233,7 +233,7 @@ function render(): void {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <a class="brand" href="#overview" aria-label="DevDiff documentation home">
-          <span class="brand-mark">D</span>
+          <img class="brand-mark" src="/devdiff-hero.svg" alt="" />
           <span>DevDiff</span>
         </a>
         <nav class="topnav" aria-label="Primary navigation">

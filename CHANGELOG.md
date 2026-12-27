@@ -19,3 +19,4 @@
 - Added a VS Code DevDiff view for staged change analysis, change details, changelog previews, and local state refresh.
 - Changed CLI changelog generation to analyze Git changes and persist deduplicated records in project state.
 - Fixed Vercel deployment output configuration to publish the custom documentation site.
+- Restored the existing DevDiff hero logo in the documentation header and favicon.
