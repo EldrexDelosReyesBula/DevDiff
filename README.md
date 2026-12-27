@@ -42,7 +42,6 @@ pnpm build
 - `plugins/git`: Git source adapter
 - `plugins/analyzers`: text change analyzer
 - `plugins/outputs`: Markdown and JSON output plugins
-- `plans`: source plans and canonical rebuild plan
 - `docs`: architecture and development documentation
 - `legacy`: preserved v1 source for reference
 
@@ -65,4 +64,3 @@ Sharing is opt-in. When enabled, DevDiff uses append-only JSONL records and deri
 - [Writing standard](./docs/pages/writing.md)
 - [Troubleshooting](./docs/pages/troubleshooting.md)
 - [Changelog](./CHANGELOG.md)
-- [Canonical rebuild plan](./plans/06-canonical-rebuild.md)

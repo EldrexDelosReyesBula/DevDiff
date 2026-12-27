@@ -7,7 +7,7 @@
 
 ## Before changing code
 
-1. Read the [canonical rebuild plan](./plans/06-canonical-rebuild.md).
+1. Read the [architecture documentation](./docs/pages/architecture.md).
 2. Keep core logic independent from CLI, IDE, and external services.
 3. Add tests for behavior changes.
 4. Keep user-facing text factual and concise.
